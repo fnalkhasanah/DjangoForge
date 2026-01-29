@@ -141,22 +141,29 @@ export function MainPanel() {
   const watchedValues = form.watch();
   const watchedComponents = form.watch('components');
 
+  const { model, serializer, api_views, template_views, templates, urls } = watchedComponents;
+
   useEffect(() => {
     // Enforce component dependencies
-    if (watchedComponents.api_views && (!watchedComponents.model || !watchedComponents.serializer)) {
-      form.setValue('components.model', true, { shouldValidate: true });
-      form.setValue('components.serializer', true, { shouldValidate: true });
+    if (api_views) {
+        if (!model) {
+            form.setValue('components.model', true, { shouldValidate: true });
+        }
+        if (!serializer) {
+            form.setValue('components.serializer', true, { shouldValidate: true });
+        }
     }
-    if (watchedComponents.template_views && !watchedComponents.model) {
+    if (template_views && !model) {
       form.setValue('components.model', true, { shouldValidate: true });
     }
-    if (watchedComponents.templates && !watchedComponents.template_views) {
+    if (templates && !template_views) {
         form.setValue('components.template_views', true, { shouldValidate: true });
     }
-    if (watchedComponents.urls && !watchedComponents.api_views && !watchedComponents.template_views) {
+    if (urls && !api_views && !template_views) {
         form.setValue('components.urls', false, { shouldValidate: true });
     }
-  }, [watchedComponents, form]);
+  }, [api_views, model, serializer, template_views, templates, urls, form]);
+
 
   useEffect(() => {
     const code = generator.generateAll(watchedValues);
@@ -274,7 +281,7 @@ export function MainPanel() {
                             render={({ field }) => (
                               <FormItem>
                                 <FormLabel>Field Type</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <Select onValueChange={field.onChange} value={field.value}>
                                   <FormControl>
                                     <SelectTrigger>
                                       <SelectValue placeholder="Select a type" />
@@ -299,7 +306,7 @@ export function MainPanel() {
                               <FormItem>
                                 <FormLabel>Max Length</FormLabel>
                                 <FormControl>
-                                  <Input type="number" {...field} />
+                                  <Input type="number" {...field} value={field.value ?? ''} />
                                 </FormControl>
                               </FormItem>
                             )}
@@ -325,7 +332,7 @@ export function MainPanel() {
                               render={({ field }) => (
                                 <FormItem>
                                   <FormLabel>on_delete</FormLabel>
-                                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                  <Select onValueChange={field.onChange} value={field.value}>
                                     <FormControl><SelectTrigger><SelectValue placeholder="e.g. models.CASCADE" /></SelectTrigger></FormControl>
                                     <SelectContent>
                                       {generator.onDeleteOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}
@@ -538,5 +545,3 @@ export function MainPanel() {
     </>
   );
 }
-
-    
