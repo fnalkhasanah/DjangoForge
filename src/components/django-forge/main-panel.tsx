@@ -168,7 +168,7 @@ export function MainPanel() {
   useEffect(() => {
     const code = generator.generateAll(watchedValues);
     setGeneratedCode(code);
-  }, [watchedValues]);
+  }, [JSON.stringify(watchedValues)]);
 
   const copyToClipboard = (text: string, fileName: string) => {
     navigator.clipboard.writeText(text);
@@ -321,7 +321,7 @@ export function MainPanel() {
                                 <FormItem>
                                   <FormLabel>Foreign Key To</FormLabel>
                                   <FormControl>
-                                    <Input placeholder="e.g., User" {...field} />
+                                    <Input placeholder="e.g., User" {...field} value={field.value ?? ''} />
                                   </FormControl>
                                 </FormItem>
                               )}
