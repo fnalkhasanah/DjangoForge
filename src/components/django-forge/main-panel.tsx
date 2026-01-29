@@ -299,7 +299,7 @@ export function MainPanel() {
                               <FormItem>
                                 <FormLabel>Max Length</FormLabel>
                                 <FormControl>
-                                  <Input type="number" {...field} defaultValue={255} />
+                                  <Input type="number" {...field} />
                                 </FormControl>
                               </FormItem>
                             )}
@@ -379,7 +379,7 @@ export function MainPanel() {
                     variant="outline"
                     size="sm"
                     className="mt-4"
-                    onClick={() => append({ name: "", type: "CharField", isNullable: false, isBlankable: false })}
+                    onClick={() => append({ name: "", type: "CharField", maxLength: 255, isNullable: false, isBlankable: false })}
                   >
                     <PlusCircle className="mr-2 h-4 w-4" /> Add Field
                   </Button>
